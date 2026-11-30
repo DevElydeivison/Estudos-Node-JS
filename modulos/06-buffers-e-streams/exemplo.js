@@ -1,0 +1,1 @@
+import {Readable} from "node:stream"; import {pipeline} from "node:stream/promises"; import {Writable} from "node:stream"; await pipeline(Readable.from(["olá"," ","stream"]),new Writable({write(c,e,cb){process.stdout.write(c);cb();}})); console.log();

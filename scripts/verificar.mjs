@@ -1,0 +1,3 @@
+import {readdir} from 'node:fs/promises';import {spawnSync} from 'node:child_process';import {join} from 'node:path';
+async function arquivos(dir){const lista=[];for(const d of await readdir(dir,{withFileTypes:true})){const p=join(dir,d.name);if(d.isDirectory())lista.push(...await arquivos(p));else if(p.endsWith('.js'))lista.push(p);}return lista;}
+const lista=[...await arquivos('modulos'),...await arquivos('solucoes'),...await arquivos('projetos'),...await arquivos('tests')];let erros=0;for(const f of lista){const r=spawnSync(process.execPath,['--check',f],{encoding:'utf8'});if(r.status!==0){console.error(f,r.stderr);erros++;}}console.log(`Verificados ${lista.length} arquivos JS. Erros: ${erros}`);if(erros)process.exitCode=1;

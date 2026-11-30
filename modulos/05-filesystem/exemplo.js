@@ -1,0 +1,1 @@
+import {mkdtemp,writeFile,readFile,rm} from "node:fs/promises"; import {tmpdir} from "node:os"; import {join} from "node:path"; const dir=await mkdtemp(join(tmpdir(),"node-aula-")); try {await writeFile(join(dir,"nota.txt"),"Olá"); console.log(await readFile(join(dir,"nota.txt"),"utf8"));} finally {await rm(dir,{recursive:true,force:true});}

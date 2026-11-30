@@ -1,0 +1,1 @@
+import {createServer} from "node:http"; const server=createServer((req,res)=>{res.writeHead(200,{"content-type":"application/json; charset=utf-8"});res.end(JSON.stringify({metodo:req.method,url:req.url}));}); server.listen(0,()=>{console.log("Porta:",server.address().port);server.close();});

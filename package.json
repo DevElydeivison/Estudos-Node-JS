@@ -1,0 +1,16 @@
+{
+  "name": "nodejs-do-basico-ao-avancado",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/verificar.mjs",
+    "start:api": "node projetos/02-api-rest/src/server.js",
+    "start:cli": "node projetos/01-gerenciador-tarefas/src/cli.js",
+    "start:reports": "node projetos/03-analytics-streams/src/index.js"
+  }
+}

@@ -1,0 +1,1 @@
+import {scryptSync,randomBytes,timingSafeEqual} from "node:crypto"; const salt=randomBytes(16); const hash=scryptSync("senha-exemplo",salt,32); console.log(timingSafeEqual(hash,scryptSync("senha-exemplo",salt,32)));

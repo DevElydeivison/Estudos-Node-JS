@@ -1,0 +1,1 @@
+import {Worker,isMainThread,parentPort} from "node:worker_threads"; if(isMainThread){const w=new Worker(new URL(import.meta.url));w.on("message",v=>console.log("resultado",v));}else{parentPort.postMessage(6*7);}
